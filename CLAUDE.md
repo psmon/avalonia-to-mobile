@@ -59,7 +59,12 @@ SDK 10.0.4xx + 짝 맞는 워크로드로 함께 올린다.
     등록은 `Samples/SampleCatalog.cs`에 한 줄 추가. 샘플 VM은 `ViewModels/SampleViewModels.cs`.
   - 공통 스타일/테마 색(라이트·다크) = `Styles/Playground.axaml` (`Border.group`, `Button.card`, `TextBlock.caption` 등).
     폰트(Inter)에 없는 기호(⌨ ≡ ▦ 등)는 "?"로 깨지므로 아이콘엔 쓰지 않는다.
-  - 현재 샘플: buttons, inputs, list, tabs, carousel, drawer, feedback, layout
+  - 현재 샘플: **a2ui(첫 메뉴)**, buttons, inputs, list, tabs, carousel, drawer, feedback, layout
+  - `A2ui/` — 자체 A2UI v1.0 렌더러 (Avalonia용은 공식/커뮤니티 모두 없음). 조사·설계: [Docs/A2UI-RESEARCH.md](Docs/A2UI-RESEARCH.md)
+    - `A2uiSurface`(메시지 처리·컴포넌트 맵·데이터모델) → 노드 VM 트리(`A2uiNodes.cs`) → **컴포넌트별 DataTemplate은
+      `A2uiSurfaceView.axaml`** (외형은 AXAML에서 정의). 레이아웃은 `A2uiFlexPanel`(justify/align/weight).
+    - 예제 JSON = 공식 basic catalog 원본 복사 `Assets/A2ui/*.json` (Apache-2.0, NOTICE.md). 예제 추가 = 파일 복사 +
+      `A2uiSampleViewModel.Keys`에 키 추가. 딥링크: `SIMCTL_CHILD_A2UI_EXAMPLE=login-form` (PLAYGROUND_SAMPLE=a2ui와 함께)
 - `IosApp1.iOS/` — iOS 헤드 (`net10.0-ios`, 최소 iOS 15.0)
 - `IosApp1.Desktop/` — 데스크톱 헤드: 같은 AXAML을 맥에서 빠르게 확인하는 용도
 - Android/Browser 헤드는 템플릿에서 생성됐으나 제거함

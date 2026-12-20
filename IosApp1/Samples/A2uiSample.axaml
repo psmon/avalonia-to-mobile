@@ -1,0 +1,69 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IosApp1.ViewModels"
+             xmlns:a2="using:IosApp1.A2ui"
+             Header="AI UI (A2UI)"
+             x:DataType="vm:A2uiSampleViewModel"
+             x:Class="IosApp1.Samples.A2uiSample">
+    <ScrollViewer>
+        <StackPanel Margin="16,8,16,32" Spacing="10">
+            <TextBlock Classes="caption"
+                       Text="An agent sends A2UI v1.0 JSON (what to show); this app renders it with its own Avalonia controls (how it looks). Offline: official basic-catalog examples, no LLM yet." />
+
+            <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Examples}"
+                      SelectedItem="{Binding SelectedExample}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:A2uiExample">
+                        <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Classes="wide" Content="Render" Command="{Binding RenderNowCommand}" />
+                <Button Grid.Column="1" Classes="wide accent" Content="Stream (replay)"
+                        Command="{Binding StreamCommand}" />
+            </Grid>
+            <TextBlock Classes="caption" Text="{Binding Status}" />
+
+            <TextBlock Classes="section" Text="SURFACE (rendered from JSON)" />
+            <ItemsControl ItemsSource="{Binding Surfaces}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="a2:A2uiSurface">
+                        <a2:A2uiSurfaceView />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Classes="section" Text="EVENTS (renderer ↔ agent)" />
+            <Border Classes="group">
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="caption" Text="Tap a button in the surface: its action is sent back to the agent."
+                               IsVisible="{Binding NoEvents}" />
+                    <ItemsControl ItemsSource="{Binding Events}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="6" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <SelectableTextBlock Classes="mono" Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Classes="section" Text="DATA MODEL (two-way bound)" />
+            <Border Classes="group">
+                <SelectableTextBlock Classes="mono" Text="{Binding DataModelJson}" />
+            </Border>
+
+            <ToggleButton Classes="wide" Content="Show raw agent messages (JSON)" IsChecked="{Binding ShowMessages}" />
+            <Border Classes="group" IsVisible="{Binding ShowMessages}">
+                <SelectableTextBlock Classes="mono" Text="{Binding SelectedExample.RawJson, FallbackValue=''}" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</ContentPage>

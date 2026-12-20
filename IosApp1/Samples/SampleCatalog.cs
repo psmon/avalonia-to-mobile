@@ -14,6 +14,8 @@ public static class SampleCatalog
 {
     public static IReadOnlyList<SampleItem> All { get; } =
     [
+        new("a2ui", "AI UI (A2UI)", "Agent-to-UI: render A2UI v1.0 JSON as native controls", "AI",
+            () => new A2uiSample { DataContext = new A2uiSampleViewModel() }),
         new("buttons", "Buttons & Text", "Button variants, toggle, touch target 44pt, type scale", "Aa",
             () => new ButtonsSample()),
         new("inputs", "Inputs & Keyboard", "TextBox keyboard types, switches, slider, pickers", "In",

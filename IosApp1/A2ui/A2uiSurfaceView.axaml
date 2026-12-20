@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:a2="using:IosApp1.A2ui"
+             x:DataType="a2:A2uiSurface"
+             x:Class="IosApp1.A2ui.A2uiSurfaceView">
+    <!-- One DataTemplate per A2UI basic-catalog component: the agent decides WHAT to show (JSON),
+         these templates decide HOW it looks on this platform. Leaf-margin strategy from the catalog guide:
+         Row/Column carry no spacing, visible leaves carry a small uniform margin. -->
+    <UserControl.DataTemplates>
+
+        <DataTemplate DataType="a2:TextNode">
+            <TextBlock Margin="4,3" Text="{Binding Text}" FontSize="{Binding FontSize}"
+                       FontWeight="{Binding FontWeight}" Classes.caption="{Binding IsCaption}"
+                       TextWrapping="Wrap" VerticalAlignment="Center" />
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:ImageNode">
+            <Border Margin="4" Width="{Binding Width}" Height="{Binding Height}"
+                    HorizontalAlignment="{Binding Alignment}" CornerRadius="{Binding Radius}"
+                    ClipToBounds="True" Background="{DynamicResource PgAccentSoftBrush}">
+                <Panel>
+                    <TextBlock Classes="caption" Text="{Binding Status}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Image Source="{Binding Source}" Stretch="{Binding Stretch}" />
+                </Panel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:IconNode">
+            <PathIcon Margin="4" Width="22" Height="22" Data="{Binding Data}" VerticalAlignment="Center" />
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:DividerNode">
+            <Panel>
+                <Border Classes="a2divider" IsVisible="{Binding !IsVertical}" Height="1" Margin="4,8" />
+                <Border Classes="a2divider" IsVisible="{Binding IsVertical}" Width="1" Margin="8,4" />
+            </Panel>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:UnsupportedNode">
+            <TextBlock Classes="caption" Margin="4" Text="{Binding Message}" />
+        </DataTemplate>
+
+        <!-- ListNode before ContainerNode: it derives from it and the first matching template wins. -->
+        <DataTemplate DataType="a2:ListNode">
+            <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Children}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:ContainerNode">
+            <ItemsControl ItemsSource="{Binding Children}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <a2:A2uiFlexPanel x:DataType="a2:ContainerNode"
+                                          Orientation="{Binding Orientation}"
+                                          Justify="{Binding Justify}"
+                                          Align="{Binding Align}" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:CardNode">
+            <Border Classes="a2card" Margin="4">
+                <ContentControl Content="{Binding Child}" />
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:TabsNode">
+            <TabControl Margin="0,4" ItemsSource="{Binding Tabs}">
+                <TabControl.ItemTemplate>
+                    <DataTemplate DataType="a2:TabEntry">
+                        <TextBlock Text="{Binding Title}" FontSize="15" />
+                    </DataTemplate>
+                </TabControl.ItemTemplate>
+                <TabControl.ContentTemplate>
+                    <DataTemplate DataType="a2:TabEntry">
+                        <ContentControl Margin="0,6,0,0" Content="{Binding Child}" />
+                    </DataTemplate>
+                </TabControl.ContentTemplate>
+            </TabControl>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:ButtonNode">
+            <StackPanel Margin="4" Spacing="2">
+                <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Classes.accent="{Binding IsPrimary}" Classes.a2borderless="{Binding IsBorderless}"
+                        IsEnabled="{Binding IsValid}" Command="{Binding ClickCommand}"
+                        Content="{Binding Child}" />
+                <TextBlock Classes="caption" FontSize="12" Text="{Binding CheckMessage}"
+                           IsVisible="{Binding CheckMessage, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:TextFieldNode">
+            <StackPanel Margin="4" Spacing="4">
+                <TextBlock Classes="caption" Text="{Binding Label}"
+                           IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBox Text="{Binding Value}" PlaceholderText="{Binding Placeholder}"
+                         PasswordChar="{Binding PasswordChar}"
+                         AcceptsReturn="{Binding IsMultiline}" TextWrapping="Wrap"
+                         TextInputOptions.ContentType="{Binding ContentType}"
+                         TextInputOptions.Multiline="{Binding IsMultiline}" />
+                <TextBlock Classes="a2error" Text="{Binding Error}"
+                           IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:CheckBoxNode">
+            <CheckBox Margin="4" Content="{Binding Label}" IsChecked="{Binding Value}" VerticalAlignment="Center" />
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:SliderNode">
+            <!-- MinWidth: inside a centered Column a slider has no natural width and would collapse. -->
+            <StackPanel Margin="4" MinWidth="240">
+                <Grid ColumnDefinitions="*,Auto"
+                      IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Classes="caption" Text="{Binding Label}" />
+                    <TextBlock Grid.Column="1" Classes="caption" Text="{Binding ValueText}" />
+                </Grid>
+                <Slider Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Value="{Binding Value}"
+                        TickFrequency="{Binding Step}" IsSnapToTickEnabled="{Binding Snap}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="a2:DateTimeNode">
+            <StackPanel Margin="4" Spacing="4">
+                <TextBlock Classes="caption" Text="{Binding Label}"
+                           IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <DatePicker MinWidth="0" HorizontalAlignment="Stretch" SelectedDate="{Binding Date}"
+                            IsVisible="{Binding EnableDate}" />
+                <TimePicker MinWidth="0" HorizontalAlignment="Stretch" SelectedTime="{Binding Time}"
+                            IsVisible="{Binding EnableTime}" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <ContentControl Content="{Binding Root}" />
+</UserControl>
