@@ -66,11 +66,16 @@ dotnet build IosApp1.iOS -f net10.0-ios           # iOS 시뮬레이터 빌드 (
 
 ## 라이선스
 
-이 저장소의 코드(아래 서드파티 제외)는 **MIT License**로 공개합니다 — 자유롭게 사용·수정·배포할 수 있으며,
-저작권 표시(Copyright (c) 2026 psmon)를 유지해 주세요. 소프트웨어는 "있는 그대로(AS IS)" 제공되며 사용에 따른 책임은 사용자에게 있습니다.
+이 저장소는 제품이 아닌 **검증용 데모**입니다. 데모 코드는 출처 표시 없이 자유롭게 가져다 쓰셔도 됩니다
+(MIT 조건과 동일하게 "있는 그대로(AS IS)" 제공되며, 사용에 따른 책임은 사용자에게 있습니다).
+
+다만 이 데모가 의존하는 오픈소스의 저작권 표시는 **각 라이선스에 따라 유지해야 합니다.** 특히 앱을 배포할 때:
+
+- **Avalonia** — MIT License, `Copyright (c) AvaloniaUI OÜ` ([LICENSE](https://github.com/AvaloniaUI/Avalonia/blob/main/licence.md))
+  → 배포하는 앱의 오픈소스 고지(설정 > 정보 화면 등)에 저작권 표시와 MIT 라이선스 문구를 포함
 
 ## 서드파티
 
-- Avalonia (MIT), CommunityToolkit.Mvvm (MIT)
+- Avalonia (MIT, © AvaloniaUI OÜ), CommunityToolkit.Mvvm (MIT, © .NET Foundation and Contributors)
 - `IosApp1/Assets/A2ui/*.json`: A2UI basic catalog 예제 (Apache-2.0, [NOTICE](IosApp1/Assets/A2ui/NOTICE.md))
 - 아이콘 경로: Material Icons (Apache-2.0)
