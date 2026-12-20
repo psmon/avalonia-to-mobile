@@ -65,6 +65,9 @@ SDK 10.0.4xx + 짝 맞는 워크로드로 함께 올린다.
       `A2uiSurfaceView.axaml`** (외형은 AXAML에서 정의). 레이아웃은 `A2uiFlexPanel`(justify/align/weight).
     - 예제 JSON = 공식 basic catalog 원본 복사 `Assets/A2ui/*.json` (Apache-2.0, NOTICE.md). 예제 추가 = 파일 복사 +
       `A2uiSampleViewModel.Keys`에 키 추가. 딥링크: `SIMCTL_CHILD_A2UI_EXAMPLE=login-form` (PLAYGROUND_SAMPLE=a2ui와 함께)
+    - Debug 자동화 훅(터치 없이 동작 검증): `SIMCTL_CHILD_A2UI_INPUT="email_field=a@b.co;password_field=secret123"`
+      (TextField/CheckBox/Slider를 컴포넌트 id로 입력), `SIMCTL_CHILD_A2UI_TAP=login_btn` (Button action 실행)
+  - README 스크린샷 = `Docs/screenshots/` (sips -Z 900로 축소). UI 바꾸면 같은 딥링크로 다시 찍어 갱신
 - `IosApp1.iOS/` — iOS 헤드 (`net10.0-ios`, 최소 iOS 15.0)
 - `IosApp1.Desktop/` — 데스크톱 헤드: 같은 AXAML을 맥에서 빠르게 확인하는 용도
 - Android/Browser 헤드는 템플릿에서 생성됐으나 제거함

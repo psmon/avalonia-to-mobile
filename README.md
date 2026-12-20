@@ -27,6 +27,34 @@ AI 에이전트가 "무엇을 보여줄지"를 JSON으로 보내면, 앱이 자�
 Avalonia용 렌더러는 공식/커뮤니티 모두 없어 직접 작성했습니다 (`IosApp1/A2ui/`).
 컴포넌트별 외형은 `A2uiSurfaceView.axaml`의 DataTemplate으로 정의합니다. 조사·설계·현황: [Docs/A2UI-RESEARCH.md](Docs/A2UI-RESEARCH.md)
 
+## 스크린샷 (iPhone 17 Pro 시뮬레이터, iOS 26.3)
+
+### AI UI (A2UI) — JSON이 네이티브 컨트롤로
+
+공식 A2UI basic catalog 예제 JSON을 수정 없이 그대로 렌더링한 결과입니다. 날짜·통화는 기기 로케일(ko-KR)을 따릅니다.
+
+<table>
+<tr><td align="center"><img src="Docs/screenshots/a2ui-flight-status.png" width="200"><br><sub>Flight Status — formatDate, spaceBetween</sub></td><td align="center"><img src="Docs/screenshots/a2ui-product-card.png" width="200"><br><sub>Product Card — Image, formatCurrency, pluralize</sub></td><td align="center"><img src="Docs/screenshots/a2ui-recipe-card.png" width="200"><br><sub>Recipe Card — Tabs, Icon</sub></td></tr>
+<tr><td align="center"><img src="Docs/screenshots/a2ui-coffee-order.png" width="200"><br><sub>Coffee Order — 템플릿 children(데이터 배열)</sub></td><td align="center"><img src="Docs/screenshots/a2ui-weather-current.png" width="200"><br><sub>Weather — formatString 템플릿</sub></td><td align="center"><img src="Docs/screenshots/a2ui-music-player.png" width="200"><br><sub>Music Player — Slider, 아이콘 버튼</sub></td></tr>
+<tr><td align="center"><img src="Docs/screenshots/a2ui-task-card.png" width="200"><br><sub>Task Card — CheckBox, DateTimeInput</sub></td><td align="center"><img src="Docs/screenshots/a2ui-login-form.png" width="200"><br><sub>Login Form — TextField, @checks</sub></td><td align="center"><img src="Docs/screenshots/a2ui-recipe-card-dark.png" width="200"><br><sub>다크 모드 (같은 JSON)</sub></td></tr>
+</table>
+
+#### 동작: 양방향 바인딩 · 검증 · action 회신
+
+<table>
+<tr><td align="center"><img src="Docs/screenshots/a2ui-login-invalid.png" width="200"><br><sub>입력 검증: @checks 실패 → 오류 표시, Sign in 비활성</sub></td><td align="center"><img src="Docs/screenshots/a2ui-login-action.png" width="200"><br><sub>검증 통과 → Sign in 활성, 탭 시 action 송신</sub></td><td align="center"><img src="Docs/screenshots/a2ui-coffee-action.png" width="200"><br><sub>Purchase 탭 → agent로 가는 action JSON</sub></td></tr>
+</table>
+
+<sub>※ 위 3장은 Debug 전용 자동화 훅(`A2UI_INPUT`, `A2UI_TAP`)으로 입력·탭을 재현해 촬영 — 실제 노드 코드 경로를 그대로 탑니다.</sub>
+
+### UI Playground
+
+<table>
+<tr><td align="center"><img src="Docs/screenshots/home.png" width="200"><br><sub>홈 — UI Playground 메뉴</sub></td><td align="center"><img src="Docs/screenshots/sample-buttons.png" width="200"><br><sub>Buttons & Text</sub></td><td align="center"><img src="Docs/screenshots/sample-inputs.png" width="200"><br><sub>Inputs & Keyboard</sub></td></tr>
+<tr><td align="center"><img src="Docs/screenshots/sample-list.png" width="200"><br><sub>List & Pull to Refresh</sub></td><td align="center"><img src="Docs/screenshots/sample-tabs.png" width="200"><br><sub>Tab Bar</sub></td><td align="center"><img src="Docs/screenshots/sample-carousel.png" width="200"><br><sub>Carousel / Onboarding</sub></td></tr>
+<tr><td align="center"><img src="Docs/screenshots/sample-drawer.png" width="200"><br><sub>Drawer Menu</sub></td><td align="center"><img src="Docs/screenshots/sample-feedback.png" width="200"><br><sub>Feedback & Sheets</sub></td><td align="center"><img src="Docs/screenshots/sample-layout.png" width="200"><br><sub>Layout, Safe Area & Theme</sub></td></tr>
+</table>
+
 ## 빌드 & 실행
 
 ```bash

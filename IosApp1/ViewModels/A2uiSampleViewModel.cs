@@ -46,6 +46,7 @@ public sealed partial class A2uiSampleViewModel : ViewModelBase
         // Debug-only: SIMCTL_CHILD_A2UI_EXAMPLE=login-form opens a specific example (screenshot checks).
         if (Examples.FirstOrDefault(e => e.Key == Environment.GetEnvironmentVariable("A2UI_EXAMPLE")) is { } start)
             SelectedExample = start;
+        RunDebugScript();
 #endif
     }
 
@@ -103,6 +104,46 @@ public sealed partial class A2uiSampleViewModel : ViewModelBase
         }
         Status = Summary(example, example.Messages.Count);
     }
+
+#if DEBUG
+    /// <summary>
+    /// Debug-only automation for screenshot checks without touch, through the real node code paths:
+    ///   A2UI_INPUT="email_field=a@b.co;password_field=secret123"  (TextField / CheckBox / Slider by component id)
+    ///   A2UI_TAP="login_btn"                                      (executes a Button's action)
+    /// </summary>
+    void RunDebugScript()
+    {
+        var input = Environment.GetEnvironmentVariable("A2UI_INPUT");
+        foreach (var pair in (input ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var eq = pair.IndexOf('=');
+            if (eq < 0) continue;
+            var value = pair[(eq + 1)..];
+            switch (FindNode(pair[..eq]))
+            {
+                case TextFieldNode t: t.Value = value; break;
+                case CheckBoxNode c: c.Value = value == "true"; break;
+                case SliderNode sl when double.TryParse(value, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out var d): sl.Value = d; break;
+            }
+        }
+        if (FindNode(Environment.GetEnvironmentVariable("A2UI_TAP")) is ButtonNode button)
+            button.ClickCommand.Execute(null);
+    }
+
+    A2uiNode? FindNode(string? id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        var stack = new Stack<A2uiNode>(Surfaces.Select(s => s.Root).OfType<A2uiNode>());
+        while (stack.Count > 0)
+        {
+            var node = stack.Pop();
+            if (node.Id == id) return node;
+            foreach (var child in node.ChildNodes) stack.Push(child);
+        }
+        return null;
+    }
+#endif
 
     string Summary(A2uiExample example, int messages)
     {
