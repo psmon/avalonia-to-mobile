@@ -64,6 +64,11 @@ dotnet build IosApp1.iOS -f net10.0-ios           # iOS 시뮬레이터 빌드 (
 
 환경 구성: [Docs/ENV-SETUP.md](Docs/ENV-SETUP.md) · 라이선스 메모: [Docs/LICENSE-NOTES.md](Docs/LICENSE-NOTES.md)
 
+## 라이선스
+
+이 저장소의 코드(아래 서드파티 제외)는 **MIT License**로 공개합니다 — 자유롭게 사용·수정·배포할 수 있으며,
+저작권 표시(Copyright (c) 2026 psmon)를 유지해 주세요. 소프트웨어는 "있는 그대로(AS IS)" 제공되며 사용에 따른 책임은 사용자에게 있습니다.
+
 ## 서드파티
 
 - Avalonia (MIT), CommunityToolkit.Mvvm (MIT)
