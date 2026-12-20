@@ -1,0 +1,26 @@
+<TabbedPage xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            Header="Tab Bar"
+            TabPlacement="Bottom"
+            x:Class="IosApp1.Samples.TabsSample">
+    <ContentPage Header="Feed">
+        <StackPanel Margin="16" Spacing="10">
+            <TextBlock Classes="h2" Text="Feed" />
+            <TextBlock Classes="caption" Text="Bottom tab bar like UITabBarController. Swipe or tap tabs to switch." />
+            <Border Classes="group" Height="120"><TextBlock Text="Card 1" /></Border>
+            <Border Classes="group" Height="120"><TextBlock Text="Card 2" /></Border>
+        </StackPanel>
+    </ContentPage>
+    <ContentPage Header="Search">
+        <StackPanel Margin="16" Spacing="10">
+            <TextBlock Classes="h2" Text="Search" />
+            <TextBox PlaceholderText="Search…" TextInputOptions.ContentType="Search" />
+        </StackPanel>
+    </ContentPage>
+    <ContentPage Header="Profile">
+        <StackPanel Margin="16" Spacing="10">
+            <TextBlock Classes="h2" Text="Profile" />
+            <ToggleSwitch Content="Private account" />
+        </StackPanel>
+    </ContentPage>
+</TabbedPage>

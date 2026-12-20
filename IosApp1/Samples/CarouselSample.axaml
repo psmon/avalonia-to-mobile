@@ -1,0 +1,27 @@
+<CarouselPage xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              Header="Onboarding"
+              IsGestureEnabled="True"
+              x:Class="IosApp1.Samples.CarouselSample">
+    <ContentPage Header="1">
+        <StackPanel Margin="32" Spacing="16" VerticalAlignment="Center">
+            <TextBlock Classes="h1" Text="Welcome" HorizontalAlignment="Center" />
+            <TextBlock Classes="caption" TextAlignment="Center" Text="Swipe left to continue →" />
+            <TextBlock Classes="caption" TextAlignment="Center" Text="● ○ ○" FontSize="18" />
+        </StackPanel>
+    </ContentPage>
+    <ContentPage Header="2">
+        <StackPanel Margin="32" Spacing="16" VerticalAlignment="Center">
+            <TextBlock Classes="h1" Text="One AXAML" HorizontalAlignment="Center" />
+            <TextBlock Classes="caption" TextAlignment="Center" Text="Same declarative UI on iOS and desktop." />
+            <TextBlock Classes="caption" TextAlignment="Center" Text="○ ● ○" FontSize="18" />
+        </StackPanel>
+    </ContentPage>
+    <ContentPage Header="3">
+        <StackPanel Margin="32" Spacing="16" VerticalAlignment="Center">
+            <TextBlock Classes="h1" Text="Ready" HorizontalAlignment="Center" />
+            <TextBlock Classes="caption" TextAlignment="Center" Text="Use the back button to return." />
+            <TextBlock Classes="caption" TextAlignment="Center" Text="○ ○ ●" FontSize="18" />
+        </StackPanel>
+    </ContentPage>
+</CarouselPage>

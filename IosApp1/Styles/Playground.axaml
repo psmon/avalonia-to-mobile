@@ -1,0 +1,112 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Shared playground look. Colors are theme-aware (Light/Dark) so samples follow the system theme. -->
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="PgCardBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="PgCardBorderBrush" Color="#E3E3E8" />
+                    <SolidColorBrush x:Key="PgSubtleTextBrush" Color="#6E6E73" />
+                    <SolidColorBrush x:Key="PgAccentBrush" Color="#0A84FF" />
+                    <SolidColorBrush x:Key="PgAccentSoftBrush" Color="#E5F1FF" />
+                    <SolidColorBrush x:Key="PgSuccessBrush" Color="#248A3D" />
+                    <SolidColorBrush x:Key="PgSuccessSoftBrush" Color="#E3F5E8" />
+                    <SolidColorBrush x:Key="PgGuideBrush" Color="#33FF3B30" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="PgCardBrush" Color="#1C1C1E" />
+                    <SolidColorBrush x:Key="PgCardBorderBrush" Color="#38383A" />
+                    <SolidColorBrush x:Key="PgSubtleTextBrush" Color="#98989F" />
+                    <SolidColorBrush x:Key="PgAccentBrush" Color="#409CFF" />
+                    <SolidColorBrush x:Key="PgAccentSoftBrush" Color="#0F2A4A" />
+                    <SolidColorBrush x:Key="PgSuccessBrush" Color="#30D158" />
+                    <SolidColorBrush x:Key="PgSuccessSoftBrush" Color="#0E2E18" />
+                    <SolidColorBrush x:Key="PgGuideBrush" Color="#55FF453A" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- Text roles -->
+    <Style Selector="TextBlock.h1">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.section">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource PgSubtleTextBrush}" />
+        <Setter Property="Margin" Value="4,14,0,2" />
+    </Style>
+    <Style Selector="TextBlock.title">
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource PgSubtleTextBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.chevron">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource PgSubtleTextBrush}" />
+    </Style>
+
+    <!-- Grouped card (iOS "inset grouped" list feel) -->
+    <Style Selector="Border.group">
+        <Setter Property="Background" Value="{DynamicResource PgCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PgCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="14" />
+    </Style>
+
+    <!-- Home menu card: full width, min 64 tall (well over the 44pt touch target) -->
+    <Style Selector="Button.card">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="MinHeight" Value="64" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Background" Value="{DynamicResource PgCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PgCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Border.badge">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="{DynamicResource PgAccentSoftBrush}" />
+    </Style>
+    <Style Selector="Border.badge > TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource PgAccentBrush}" />
+    </Style>
+
+    <!-- Every interactive control in samples gets a 44pt minimum touch height -->
+    <Style Selector="Button, ToggleButton, RepeatButton, ComboBox, TextBox, DatePicker, TimePicker">
+        <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector="Button.wide, ToggleButton.wide, RepeatButton.wide">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+
+    <!-- Toast banner -->
+    <Style Selector="Border.toast">
+        <Setter Property="Background" Value="{DynamicResource PgSuccessSoftBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PgSuccessBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="14,12" />
+    </Style>
+</Styles>

@@ -1,0 +1,63 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IosApp1.ViewModels"
+             Header="Inputs &amp; Keyboard"
+             x:DataType="vm:InputsSampleViewModel"
+             x:Class="IosApp1.Samples.InputsSample">
+    <!-- Content sits in a ScrollViewer so the soft keyboard never hides the focused field for good:
+         check that the lower fields stay reachable while the keyboard is up. -->
+    <ScrollViewer>
+        <StackPanel Margin="16,8,16,320" Spacing="10">
+
+            <TextBlock Classes="section" Text="KEYBOARD TYPES (TextInputOptions.ContentType)" />
+            <Border Classes="group">
+                <StackPanel Spacing="10">
+                    <TextBox PlaceholderText="Name (auto-capitalize)" TextInputOptions.ContentType="Name"
+                             TextInputOptions.AutoCapitalization="True" Text="{Binding Name}" />
+                    <TextBox PlaceholderText="Email" TextInputOptions.ContentType="Email" />
+                    <TextBox PlaceholderText="Number pad" TextInputOptions.ContentType="Number" />
+                    <TextBox PlaceholderText="URL" TextInputOptions.ContentType="Url" />
+                    <TextBox PlaceholderText="Search" TextInputOptions.ContentType="Search" />
+                    <TextBox PlaceholderText="Password" PasswordChar="•" RevealPassword="False"
+                             TextInputOptions.ContentType="Password" TextInputOptions.IsSensitive="True" />
+                    <TextBox PlaceholderText="Multiline note" AcceptsReturn="True" TextWrapping="Wrap"
+                             MinHeight="88" TextInputOptions.Multiline="True" />
+                    <TextBlock Classes="caption" Text="{Binding Greeting}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Classes="section" Text="SWITCHES &amp; CHOICES" />
+            <Border Classes="group">
+                <StackPanel Spacing="10">
+                    <ToggleSwitch Content="Notifications" IsChecked="{Binding NotificationsOn}" />
+                    <CheckBox Content="I agree to the terms" />
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <RadioButton GroupName="size" Content="S" />
+                        <RadioButton GroupName="size" Content="M" IsChecked="True" />
+                        <RadioButton GroupName="size" Content="L" />
+                    </StackPanel>
+                    <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0">
+                        <ComboBoxItem Content="Seoul" />
+                        <ComboBoxItem Content="Busan" />
+                        <ComboBoxItem Content="Jeju" />
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Classes="section" Text="VALUES" />
+            <Border Classes="group">
+                <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Volume" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Volume, StringFormat='{}{0:0}'}" />
+                    </Grid>
+                    <Slider Minimum="0" Maximum="100" Value="{Binding Volume}" />
+                    <NumericUpDown Value="{Binding Quantity}" Minimum="0" Maximum="99" Increment="1"
+                                   FormatString="0" HorizontalAlignment="Stretch" />
+                    <DatePicker HorizontalAlignment="Stretch" />
+                    <TimePicker HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</ContentPage>

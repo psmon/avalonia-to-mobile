@@ -1,0 +1,70 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IosApp1.ViewModels"
+             Header="Feedback &amp; Sheets"
+             x:DataType="vm:FeedbackSampleViewModel"
+             x:Class="IosApp1.Samples.FeedbackSample">
+    <Grid>
+        <ScrollViewer>
+            <StackPanel Margin="16,8,16,32" Spacing="10">
+
+                <TextBlock Classes="section" Text="PROGRESS" />
+                <Border Classes="group">
+                    <StackPanel Spacing="12">
+                        <ProgressBar IsIndeterminate="True" />
+                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" />
+                        <Button Classes="wide" Content="Run 3s task" Command="{Binding RunTaskCommand}" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Classes="section" Text="TOAST BANNER" />
+                <Border Classes="group">
+                    <Button Classes="accent wide" Content="Show toast" Command="{Binding ShowToastCommand}" />
+                </Border>
+
+                <TextBlock Classes="section" Text="FLYOUTS (popover / action menu)" />
+                <Border Classes="group">
+                    <StackPanel Spacing="10">
+                        <Button Classes="wide" Content="Popover">
+                            <Button.Flyout>
+                                <Flyout Placement="Bottom">
+                                    <StackPanel Width="240" Spacing="8">
+                                        <TextBlock Classes="title" Text="Popover" />
+                                        <TextBlock Classes="caption" Text="Arbitrary AXAML content inside a Flyout." />
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                        <Button Classes="wide" Content="Action menu">
+                            <Button.Flyout>
+                                <MenuFlyout Placement="Bottom">
+                                    <MenuItem Header="Share" />
+                                    <MenuItem Header="Duplicate" />
+                                    <Separator />
+                                    <MenuItem Header="Delete" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Classes="section" Text="MODAL SHEET" />
+                <Border Classes="group">
+                    <Button Classes="wide" Content="Present modal page" Click="Modal_Click" />
+                </Border>
+
+                <TextBlock Classes="section" Text="EXPANDER" />
+                <Expander Header="More details" HorizontalAlignment="Stretch">
+                    <TextBlock Classes="caption"
+                               Text="Collapsible section — useful for FAQ or advanced settings on small screens." />
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Toast overlay, pinned to the bottom above the home indicator -->
+        <Border Classes="toast" Margin="16,0,16,24" VerticalAlignment="Bottom"
+                IsVisible="{Binding IsToastVisible}">
+            <TextBlock Text="{Binding ToastText}" Foreground="{DynamicResource PgSuccessBrush}" FontWeight="SemiBold" />
+        </Border>
+    </Grid>
+</ContentPage>

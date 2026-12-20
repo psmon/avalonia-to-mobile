@@ -1,0 +1,11 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Header="Modal"
+             x:Class="IosApp1.Samples.ModalSheet">
+    <StackPanel Margin="24" Spacing="16" VerticalAlignment="Center">
+        <TextBlock Classes="h1" Text="Modal page" HorizontalAlignment="Center" />
+        <TextBlock Classes="caption" TextAlignment="Center"
+                   Text="Pushed with Navigation.PushModalAsync — it covers the navigation stack until dismissed." />
+        <Button Classes="accent wide" Content="Done" Click="Done_Click" />
+    </StackPanel>
+</ContentPage>

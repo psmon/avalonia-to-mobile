@@ -1,0 +1,53 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Header="Buttons &amp; Text"
+             x:Class="IosApp1.Samples.ButtonsSample">
+    <ScrollViewer>
+        <StackPanel Margin="16,8,16,32" Spacing="10">
+
+            <TextBlock Classes="section" Text="BUTTONS" />
+            <Border Classes="group">
+                <StackPanel Spacing="10">
+                    <Button Classes="accent wide" Content="Primary (accent)" />
+                    <Button Classes="wide" Content="Secondary" />
+                    <Button Classes="wide" Content="Disabled" IsEnabled="False" />
+                    <ToggleButton Classes="wide" Content="Toggle button" />
+                    <RepeatButton Classes="wide" Content="Repeat button (hold)" />
+                    <HyperlinkButton Content="Hyperlink button" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Classes="section" Text="TOUCH TARGET — 44pt GUIDE" />
+            <Border Classes="group">
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="caption"
+                               Text="Red band = 44pt (Apple minimum). The left button is 44 tall; the right one is 28 — too small to tap reliably." />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Panel>
+                            <Border Height="44" Background="{DynamicResource PgGuideBrush}" CornerRadius="6" />
+                            <Button Content="44pt ✓" Height="44" HorizontalAlignment="Center" />
+                        </Panel>
+                        <Panel Grid.Column="1">
+                            <Border Height="44" Background="{DynamicResource PgGuideBrush}" CornerRadius="6" />
+                            <Button Content="28pt ✗" Height="28" MinHeight="0" Padding="8,0" FontSize="12"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Panel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Classes="section" Text="TYPE SCALE" />
+            <Border Classes="group">
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="h1" Text="Large Title 28" />
+                    <TextBlock Classes="h2" Text="Title 20" />
+                    <TextBlock Classes="title" Text="Headline 17" />
+                    <TextBlock FontSize="17" Text="Body 17 — the default reading size on iOS." TextWrapping="Wrap" />
+                    <TextBlock Classes="caption" Text="Caption 13 — secondary information." />
+                    <TextBlock FontSize="17" TextWrapping="Wrap"
+                               Text="한글 본문 17 — 다국어 렌더링 확인용 문장입니다. 줄바꿈이 자연스러운지 확인하세요." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</ContentPage>

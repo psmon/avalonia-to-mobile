@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="IosApp1.Desktop/IosApp1.Desktop.csproj" />
+  <Project Path="IosApp1.iOS/IosApp1.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="IosApp1/IosApp1.csproj" />
+</Solution>

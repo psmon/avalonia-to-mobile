@@ -1,0 +1,26 @@
+<DrawerPage xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            Header="Drawer Menu"
+            IsGestureEnabled="True"
+            x:Name="Root"
+            x:Class="IosApp1.Samples.DrawerSample">
+    <DrawerPage.Drawer>
+        <StackPanel Margin="16,24" Spacing="6">
+            <TextBlock Classes="h2" Text="Menu" Margin="0,0,0,8" />
+            <Button Classes="wide" Content="Inbox" />
+            <Button Classes="wide" Content="Starred" />
+            <Button Classes="wide" Content="Archive" />
+            <Button Classes="wide" Content="Close menu" Click="Close_Click" />
+        </StackPanel>
+    </DrawerPage.Drawer>
+    <DrawerPage.Content>
+        <ContentPage Header="Inbox">
+            <StackPanel Margin="16" Spacing="12">
+                <TextBlock Classes="caption"
+                           Text="Swipe from the left edge or use the button to open the side menu." />
+                <ToggleButton Classes="wide" Content="Drawer open"
+                              IsChecked="{Binding #Root.IsOpen}" />
+            </StackPanel>
+        </ContentPage>
+    </DrawerPage.Content>
+</DrawerPage>

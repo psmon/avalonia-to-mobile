@@ -1,0 +1,31 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IosApp1.ViewModels"
+             Header="List &amp; Refresh"
+             x:DataType="vm:ListSampleViewModel"
+             x:Class="IosApp1.Samples.ListSample">
+    <Grid RowDefinitions="Auto,*">
+        <TextBlock Classes="caption" Margin="16,8"
+                   Text="{Binding Status}" />
+        <!-- Pull down to refresh. ListBox virtualizes rows, so 200+ items should scroll smoothly. -->
+        <RefreshContainer Grid.Row="1" RefreshRequested="Refresh_Requested">
+            <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ListRow">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" MinHeight="52">
+                            <Border Classes="badge" Width="36" Height="36">
+                                <TextBlock Text="{Binding Initial}" FontSize="15" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Classes="title" FontSize="16" Text="{Binding Title}" />
+                                <TextBlock Classes="caption" Text="{Binding Detail}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Classes="caption" VerticalAlignment="Center"
+                                       Text="{Binding Time}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </RefreshContainer>
+    </Grid>
+</ContentPage>
