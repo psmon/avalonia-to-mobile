@@ -10,7 +10,7 @@
 | xcode-select | ⚠️ CommandLineTools | Xcode 설치 후 전환 필요 |
 | .NET SDK | ⚠️ 9.0.305만 있음 | .NET 9는 EOL. **.NET 10 SDK 설치 필요** |
 | .NET 워크로드 | ❌ 없음 | **`ios`** 설치 필요 |
-| 서명 인증서 | ✅ Apple Distribution / Developer ID Application (HA39FQRUZG) | Apple Development는 Xcode가 생성 |
+| 서명 인증서 | ✅ Apple Distribution / Developer ID Application (개인 계정) | Apple Development는 Xcode가 생성 |
 | IDE | ✅ Rider | |
 | Java/JDK | ❌ 없음 | Android 타깃 할 때만 필요 |
 | Homebrew / Node | ✅ 7.0.20 / v24.8.0 | |
@@ -27,7 +27,7 @@ xcodebuild -runFirstLaunch
 xcodebuild -downloadPlatform iOS      # iOS 시뮬레이터 런타임
 xcodebuild -version                   # ← 이 버전으로 워크로드 짝 확인
 ```
-Xcode → Settings → Accounts 에서 개발자 계정(Team HA39FQRUZG) 로그인.
+Xcode → Settings → Accounts 에서 개발자 계정 로그인.
 
 ### 2. .NET 10 SDK
 <https://dotnet.microsoft.com/download/dotnet/10.0> 에서 macOS Arm64 .pkg 설치 후 `dotnet --list-sdks`.
@@ -48,7 +48,7 @@ dotnet build <App>.iOS -t:Run -f net10.0-ios
 ```
 불필요한 헤드(Android/Browser)는 솔루션에서 제외.
 
-### 5. 실기기 / 배포 준비
+### 5. 실기기 / 배포 준비 (참고 — 이 저장소는 출시하지 않음)
 - 아이폰: 설정 → 개인정보 보호 및 보안 → 개발자 모드 ON
 - developer.apple.com: Bundle ID 등록 → Development / App Store 프로비저닝 프로파일
 - 아이폰에 TestFlight 앱 설치 (베타 배포 시)

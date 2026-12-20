@@ -1,7 +1,7 @@
 # Avalonia to Mobile
 
 Avalonia 12 + AXAML(선언형 UI)로 **모바일 앱을 새로 만들 수 있는지** 검증하는 공개 실험 저장소입니다.
-iOS를 먼저 끝까지(시뮬레이터 → 실기기 → TestFlight → App Store) 검증하고, 이어서 Android(AOS)를 다룰 예정입니다.
+iOS를 먼저 검증하고, 이어서 Android(AOS)를 다룰 예정입니다. 출시용 앱이 아닌 **레퍼런스/데모**입니다.
 
 - UI: Avalonia 12.2 + AXAML, MVVM (CommunityToolkit.Mvvm)
 - SDK: .NET 10 (`global.json` 고정), iOS 타깃 `net10.0-ios` (`ios` 워크로드, MAUI 미사용)

@@ -6,10 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 사용자에게 하는 모든 응답은 **한국어**로 작성한다. 코드, 커밋 메시지, 코드 주석은 영어를 유지한다.
 
-## 저장소의 목적 — Avalonia iOS 검증용
+## 저장소의 목적 — Avalonia 모바일 UX 레퍼런스 (출시용 아님)
 
-이 저장소는 **Avalonia로 iOS 앱을 새로 만들 수 있는지 검증**하는 곳이다 (AgentZeroLite 변환 아님, 신규 작성).
-최종 목표는 App Store 출시: 시뮬레이터 → 실기기 → TestFlight → App Store 순으로 검증한다.
+Avalonia 12 + AXAML로 모바일(iOS 먼저, 이후 Android) UX를 만들 수 있는지 **사전 조사·검증하는 공개 데모/레퍼런스**다.
+**이 앱 자체는 출시하지 않는다** — App Store/TestFlight 배포, Bundle ID 등록, 출시용 서명은 이 저장소의 범위가 아니다.
+- 산출물은 "다른 프로젝트가 참고해 빠르게 채택할 수 있는 지식"이다: 동작하는 샘플, 함정·해결법, 버전 짝, 판단 근거.
+  새로 알게 된 것은 코드뿐 아니라 CLAUDE.md / `Docs/`에 남긴다.
+- 검증 범위: 시뮬레이터 → (필요 시) 실기기 실행까지. 성능·제스처처럼 실기기에서만 판단 가능한 항목만 실기기로 확인.
+- 공개 저장소(psmon/avalonia-to-mobile)이므로 내부 사정·회사 정보·개인 서명 정보는 커밋하지 않는다.
 
 ## 기술 스택
 
@@ -49,8 +53,8 @@ UI 작업마다 확인한다:
 | Avalonia | 12.2.2 (`Directory.Packages.props` 중앙 관리) | 버전은 모든 Avalonia 패키지 동일 유지 |
 | 시뮬레이터 런타임 | iOS 26.3.1 | |
 
-App Store 제출 조건(2026-04-28부터 iOS 26 SDK)은 충족. iOS 27 SDK가 필수가 되면 macOS 업그레이드 → Xcode 27 →
-SDK 10.0.4xx + 짝 맞는 워크로드로 함께 올린다.
+참고(이 저장소를 채택하는 출시 앱용): App Store 제출 조건은 2026-04-28부터 iOS 26 SDK → 위 조합으로 충족.
+iOS 27 SDK가 필수가 되면 macOS 업그레이드 → Xcode 27 → SDK 10.0.4xx + 짝 맞는 워크로드로 함께 올린다.
 
 ## 프로젝트 구조
 
@@ -105,23 +109,17 @@ dotnet build IosApp1.iOS -t:Run -f net10.0-ios -p:RuntimeIdentifier=ios-arm64
 # 데스크톱 헤드로 빠른 UI 확인 (같은 AXAML)
 dotnet run --project IosApp1.Desktop
 
-# App Store / TestFlight 업로드용 IPA
+# (참고: 이 저장소는 출시하지 않음) 출시 앱에서 쓰는 App Store / TestFlight IPA 명령 형태
 dotnet publish IosApp1.iOS -f net10.0-ios -c Release -p:ArchiveOnBuild=true \
-  -p:CodesignKey="Apple Distribution: sang man park (HA39FQRUZG)" \
+  -p:CodesignKey="Apple Distribution: <이름> (<TEAM_ID>)" \
   -p:CodesignProvision="<App Store 프로비저닝 프로파일 이름>"
 ```
 
-## 남은 TODO (출시 전)
+## 남은 검증 항목
 
-- Bundle ID가 템플릿 기본값 `companyName.IosApp1` → 실제 ID로 변경 (`IosApp1.iOS/Info.plist`) 후 developer.apple.com에 등록
-- ~~ViewLocator 리플렉션(IL2026)~~ → 명시적 switch 매핑으로 교체 완료. 남은 경고 3개(DiagnosticsSupport,
-  RecyclableMemoryStream)는 Debug 전용 개발도구 쪽이라 Release에선 사라지는지 확인.
-- 플레이그라운드: Drawer 열림 상태·Modal·Toast·Pull-to-refresh 등 **터치가 필요한 동작은 아직 사람이 직접 확인해야 함**
-  (딥링크로는 첫 화면까지만 자동 검증됨)
-- 실기기 실행 → TestFlight 업로드 검증
-
-## 서명 / 계정
-
-- Apple Developer Team ID: **HA39FQRUZG** (macOS 앱 출시 때 쓰던 계정과 동일)
-- 키체인에 `Apple Distribution` 인증서 있음 → iOS App Store 배포에 그대로 사용.
-- `Apple Development` 인증서·iOS 프로비저닝 프로파일은 아직 없음 → Xcode에서 계정 로그인 후 생성.
+- Release 빌드에서 경고 3개(DiagnosticsSupport, RecyclableMemoryStream — Debug 전용 개발도구)가 사라지는지 확인
+- 플레이그라운드: Drawer 열림 상태·Modal·Toast·Pull-to-refresh 등 **터치가 필요한 동작은 사람이 직접 확인해야 함**
+  (딥링크·A2UI 자동화 훅으로는 일부만 자동 검증됨)
+- 실기기 실행: 스크롤·전환 성능, 제스처 (서명은 개발용 프로비저닝이면 충분)
+- A2UI: 3단계 실제 LLM 연결, 미지원 컴포넌트(Modal, ChoicePicker, Video, AudioPlayer)
+- Android(AOS) 헤드 추가 및 같은 샘플 검증
